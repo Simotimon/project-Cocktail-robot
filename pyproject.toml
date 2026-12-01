@@ -2,11 +2,17 @@
 name = "cocktail-bot"
 version = "0.1.0"
 description = "칵테일 바 로봇팔 MuJoCo 시뮬레이션"
-requires-python = ">=3.10"
-dependencies = ["mujoco>=3.2"]
+requires-python = ">=3.12"  # numpy 2.5.4 · scipy 1.18.1 이 3.12 이상을 요구한다
+# 버전은 docs/env.md(개발 환경 명세, 과정 공통)와 같게 고정한다. tests/test_env.py 가 확인한다
+dependencies = [
+    "mujoco==3.17.0",
+    "numpy==2.5.4",
+    "matplotlib==3.11.2",
+    "scipy==1.18.1",
+]
 
 [dependency-groups]
-dev = ["pytest>=8", "matplotlib>=3.8"]  # matplotlib: scripts/check_reach.py --plot
+dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

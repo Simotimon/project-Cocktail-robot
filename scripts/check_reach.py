@@ -80,7 +80,7 @@ def tilted(deg: float) -> np.ndarray:
 @dataclass
 class Target:
     name: str
-    func: str                         # 행동 기능 번호(docs/mechanism.md)
+    func: str                         # 기능 번호(docs/functions.md)
     pos: tuple[float, float, float]   # 손끝(pinch) 위치, m
     approach: np.ndarray              # 그리퍼가 다가가는 방향(그리퍼 z축)
     held_axis: np.ndarray | None = None  # 쥔 물체 축(그리퍼 x축). None 이면 돌림 자유
@@ -101,27 +101,27 @@ def targets(m: mujoco.MjModel) -> list[Target]:
     t: list[Target] = []
     for b in BOTTLES:
         x, y, _ = pos(f"bottle_{b}")
-        t.append(Target(f"1단 병 {b}", "F-02·F-04", (x, y, TIERS[1] + GRIP_ABOVE_SHELF), TO_SHELF, UP, (f"bottle_{b}",)))
+        t.append(Target(f"1단 병 {b}", "F-03·F-07", (x, y, TIERS[1] + GRIP_ABOVE_SHELF), TO_SHELF, UP, (f"bottle_{b}",)))
     for tier in (2, 3):  # 2·3단: 병을 더 놓을 자리(v8 진열장)
         for x in (-0.75, 0.0, 0.55):
-            t.append(Target(f"{tier}단 칸 x={x:+.2f}", "F-02·F-04", (x, 0.58, TIERS[tier] + GRIP_ABOVE_SHELF), TO_SHELF, UP))
-    t.append(Target("잔에 붓기(병 120°)", "F-03", pour_grip(pour + [0, 0, cup_h + 0.03]), TO_FRONT, tilted(120)))
+            t.append(Target(f"{tier}단 칸 x={x:+.2f}", "F-03·F-07", (x, 0.58, TIERS[tier] + GRIP_ABOVE_SHELF), TO_SHELF, UP))
+    t.append(Target("잔에 붓기(병 120°)", "F-04", pour_grip(pour + [0, 0, cup_h + 0.03]), TO_FRONT, tilted(120)))
     dev = pos("shaker_device")
-    t.append(Target("머신 셰이커에 붓기(병 120°)", "F-03", pour_grip(dev + [0, 0, 0.2]), TO_FRONT, tilted(120), ("shaker_device",)))
-    t.append(Target("젓기(잔 위)", "F-05", tuple(pour + [0, 0, cup_h + 0.06]), DOWN))
+    t.append(Target("머신 셰이커에 붓기(병 120°)", "F-04", pour_grip(dev + [0, 0, 0.2]), TO_FRONT, tilted(120), ("shaker_device",)))
+    t.append(Target("젓기(잔 위)", "F-08", tuple(pour + [0, 0, cup_h + 0.06]), DOWN))
     for i in range(3):
         c = pos(f"cup_{i}")
-        t.append(Target(f"잔 거치대 {i}", "F-06", tuple(c), TO_FRONT, UP, (f"cup_{i}",)))
-    t.append(Target("잔을 저울에 놓기", "F-06", tuple(pour + [0, 0, cup_h / 2]), TO_FRONT, UP))
+        t.append(Target(f"잔 거치대 {i}", "—", tuple(c), TO_FRONT, UP, (f"cup_{i}",)))
+    t.append(Target("잔을 저울에 놓기", "—", tuple(pour + [0, 0, cup_h / 2]), TO_FRONT, UP))
     for i in range(3):
         s = pos(f"scale_pickup_{i}") + [0, 0, 0.012 + cup_h / 2]
-        t.append(Target(f"픽업 칸 {i}", "F-08", tuple(s), TO_FRONT, UP))
+        t.append(Target(f"픽업 칸 {i}", "F-12", tuple(s), TO_FRONT, UP))
     tin, lid = pos("shaker_tin"), pos("shaker_lid")
-    t.append(Target("셰이커 통 잡기", "F-07", tuple(tin), TO_FRONT, UP, ("shaker_tin",)))
-    t.append(Target("뚜껑 잡기(위에서)", "F-07", tuple(lid + [0, 0, 0.06]), DOWN, None, ("shaker_lid",)))
-    t.append(Target("뚜껑 닫기(통 위)", "F-07", tuple(tin + [0, 0, 0.175]), DOWN, None, ("shaker_tin",)))
-    t.append(Target("셰이커를 머신에 넣기", "F-07", tuple(dev + [0, 0, 0.09]), TO_FRONT, UP, ("shaker_device",)))
-    t.append(Target("거름망으로 따르기(통 120°)", "F-07", pour_grip(pour + [0, 0, cup_h + 0.03], reach=0.1), TO_FRONT, tilted(120)))
+    t.append(Target("셰이커 통 잡기", "F-11", tuple(tin), TO_FRONT, UP, ("shaker_tin",)))
+    t.append(Target("뚜껑 잡기(위에서)", "F-09", tuple(lid + [0, 0, 0.06]), DOWN, None, ("shaker_lid",)))
+    t.append(Target("뚜껑 닫기(통 위)", "F-09", tuple(tin + [0, 0, 0.175]), DOWN, None, ("shaker_tin",)))
+    t.append(Target("셰이커를 머신에 넣기", "—", tuple(dev + [0, 0, 0.09]), TO_FRONT, UP, ("shaker_device",)))
+    t.append(Target("거름망으로 따르기(통 120°)", "F-11", pour_grip(pour + [0, 0, cup_h + 0.03], reach=0.1), TO_FRONT, tilted(120)))
     t.append(Target("검산: 일부러 먼 점", "—", (0.0, 1.6, 1.0), TO_SHELF, None, sanity=True))
     return t
 
