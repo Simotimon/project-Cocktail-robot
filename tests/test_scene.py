@@ -33,8 +33,8 @@ def test_cups_and_shaker(model):
 
 def test_actuators_and_cameras(model):
     actuators = {model.actuator(i).name for i in range(model.nu)}
-    assert {"rail", "shaker_device", "arm_gripper_fingers_actuator"} <= actuators
-    assert len([a for a in actuators if a.startswith("arm_")]) == 7  # 팔 6 + 그리퍼 1
+    assert {"robot_rail", "shaker_device", "robot_arm_gripper_fingers_actuator"} <= actuators
+    assert len([a for a in actuators if a.startswith("robot_arm_")]) == 7  # 팔 6 + 그리퍼 1
     cameras = {model.camera(i).name for i in range(model.ncam)}
     assert {"top_cam", "front_cam"} <= cameras
     sensors = {model.sensor(i).name for i in range(model.nsensor)}

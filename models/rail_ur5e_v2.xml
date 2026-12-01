@@ -1,0 +1,35 @@
+<!--
+  로봇 모델 v2 (기구 설계서 docs/mechanism.md): 리니어 레일 + UR5e(6관절) + Robotiq 2F-85
+  v2 치수: 레일 2.2 m · 이동 ±0.9 m (v1 → v2: 레일 2.0 → 2.2 m. 잔 거치대 끝 잔이 레일 끝까지 가야 닿아서 D08 소프트 한계 ±0.78 m를 넘었다)
+  설치: 작업대 윗면(z 0.9 m) 위, 작업대 가운데에서 진열장 쪽으로 0.15 m. 팔 바닥 = 작업대 + 0.05 m
+  장면(scenes/cocktail_bar.xml)은 이 파일을 attach 로 붙이고 이름 앞에 robot_ 을 붙인다(robot_rail, robot_arm_...).
+  혼자 열면 레일이 0.9 m 높이에 떠 있다.
+-->
+<mujoco model="rail_ur5e_v2">
+  <compiler angle="radian" autolimits="true"/>
+  <option integrator="implicitfast" cone="elliptic" impratio="10"/>
+
+  <asset>
+    <model name="ur5e" file="../scenes/menagerie/universal_robots_ur5e/ur5e.xml"/>
+  </asset>
+
+  <worldbody>
+    <body name="base" pos="0 0.15 0.9">
+      <!-- 레일: 길이 2.2 m, 높이 3 cm -->
+      <geom name="rail" type="box" size="1.1 0.04 0.015" pos="0 0 0.015" rgba="0.6 0.62 0.65 1"/>
+      <body name="rail_carriage" pos="0 0 0.03">
+        <!-- J0 레일(직선 관절): 이동 -0.9 ~ 0.9 m -->
+        <joint name="rail" type="slide" axis="1 0 0" range="-0.9 0.9" damping="200" armature="5"/>
+        <geom name="carriage" type="box" size="0.1 0.08 0.01" pos="0 0 0.01" mass="5" rgba="0.15 0.15 0.16 1" contype="0" conaffinity="0"/>
+        <!-- 팔 받침: 대차 위 2 cm. J1~J6 = UR5e, 집게 = 2F-85 -->
+        <body name="arm_mount" pos="0 0 0.02">
+          <attach model="ur5e" body="base" prefix="arm_"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="rail" joint="rail" kp="4000" kv="400" ctrlrange="-0.9 0.9" forcerange="-500 500"/>
+  </actuator>
+</mujoco>

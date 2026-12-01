@@ -8,12 +8,15 @@
 - 요구사항 명세: [docs/requirements.md](docs/requirements.md)
 - 장면 구성표: [docs/scene.md](docs/scene.md)
 - 시스템 구조·안전 개념: [docs/architecture.md](docs/architecture.md)
+- 기구 설계서: [docs/mechanism.md](docs/mechanism.md)
 
 ## 폴더
 
 | 폴더 | 들어갈 것 |
 |---|---|
 | scenes/ | MuJoCo 장면 XML |
+| models/ | 로봇 기구 모델(레일 + UR5e + 2F-85) v1 · v2 |
+| scripts/ | 닿는지 계산, home 자세 만들기 |
 | src/ | 로봇 프로그램 |
 | tests/ | 테스트 |
 | docs/ | 산출물 문서 |
