@@ -10,11 +10,14 @@
 | D04 | 요구사항 추적표 | Traceability Matrix | 02 | QA | PM | 검토 | v0.3 | docs/traceability.md |
 | D05 | 계획·WBS·위험 목록 | Project Plan / Risk Register | 02 | PM | 팀 전원 | – | – | – |
 | D06 | 시스템 구조 | System Architecture / ICD | 03 | 시뮬레이션 | 개발 | 초안 | v0.4 | docs/architecture.md |
-| D07 | 장면 구성표 | BOM 대응 | 03 | 시뮬레이션 | PM | 초안 | v0.5 | docs/scene.md, scenes/cocktail_bar.xml |
+| D07 | 장면 구성표 | BOM 대응 | 03 | 시뮬레이션 | PM | 초안 | v0.6 | docs/scene.md, scenes/cocktail_bar.xml |
 | D08 | 안전 개념 | Safety Concept | 03 | 시뮬레이션 | QA | 초안 | v0.4 | docs/architecture.md |
 | — | 기능 분해서 | Functional Decomposition | 03 | PM | QA | 작성 | v0.2 | docs/functions.md, docs/images/action_functions.png |
 | — | 개념 설계서 | Concept Design | 03 | PM | 팀 전원 | 작성 | v0.2 | docs/concept.md, scripts/compare_forms.py |
 | — | 기구 설계서 | Mechanical Design | 03 | 시뮬레이션 | 개발 · QA | 작성 | v0.3 | docs/mechanism.md, scripts/check_reach_v9.py, 시뮬레이터 v9 |
+| — | 구동 · 전기 설계서 | Drive and Electrical Design | 03 | 개발 | 시뮬레이션 · QA | 작성 | v0.1 | docs/drive.md, scripts/drive_v9.py |
+| — | 센서 설계서 | Sensor Design | 03 | 시뮬레이션 | 개발 · QA | 작성 | v0.1 | docs/sensors.md, scripts/sensors_v9.py |
+| — | BOM 부품 목록 | Bill of Materials | 03 | PM | 팀 전원 | 작성 | v0.1 | docs/bom.md |
 | — | 개발 환경 명세 | Development Environment | 03 | 과정 공통 | 개발 | 승인 | — | docs/env.md, pyproject.toml, uv.lock |
 
 상태: 작성 → 검토 → 승인. 팀 검토가 끝나면 상태를 '승인'으로 바꾼다.
@@ -23,6 +26,6 @@
 
 | 초안 | 다음에 고칠 때 |
 |---|---|
-| D07 장면 구성표 | 6일차 기구(v9 반영 v0.5) · 7일차 센서 |
+| D07 장면 구성표 | 6일차 기구(v9 반영 v0.5) · 7일차 구동 · 센서(v0.6) |
 | D08 안전 개념 | 8일차 위험성 평가 |
 | D06 시스템 구조 | 9일차 시스템 · 소프트웨어 구조 |

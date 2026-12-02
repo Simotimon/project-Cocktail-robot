@@ -12,6 +12,9 @@
 - 개념 설계서: [docs/concept.md](docs/concept.md)
 - 기구 설계서: [docs/mechanism.md](docs/mechanism.md)
 - 개발 환경 명세: [docs/env.md](docs/env.md)
+- 구동·전기 설계서: [docs/drive.md](docs/drive.md)
+- 센서 설계서: [docs/sensors.md](docs/sensors.md)
+- BOM 부품 목록: [docs/bom.md](docs/bom.md)
 
 ## 폴더
 
@@ -19,7 +22,7 @@
 |---|---|
 | scenes/ | MuJoCo 장면 XML |
 | models/ | 로봇 기구 모델(레일 + UR5e + 2F-85) v1 · v2 |
-| scripts/ | 닿는지 계산(v9: `check_reach_v9.py --sim <v9 폴더>`), 형태 후보 비교, home 자세 만들기 |
+| scripts/ | v9 계산(`--sim <v9 폴더>`): 닿는지 `check_reach_v9.py`, 토크 `drive_v9.py`, 카메라 `sensors_v9.py` · 형태 후보 비교, home 자세 만들기 |
 | src/ | 로봇 프로그램 |
 | tests/ | 테스트 |
 | docs/ | 산출물 문서 |
