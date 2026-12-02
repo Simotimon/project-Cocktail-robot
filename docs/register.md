@@ -4,7 +4,7 @@
 
 | ID | 산출물 | 실무 명칭 | 스테이지 | 작성 | 검토 | 상태 | 버전 | 파일 |
 |---|---|---|---|---|---|---|---|---|
-| D01 | 문제 정의서 | Problem Statement | 01 | 개인 → PM | 팀 전원 | 검토 | v2.1 | docs/problem.md |
+| D01 | 문제 정의서 | Problem Statement | 01 | 개인 → PM | 팀 전원 | 검토 | v2.2 | docs/problem.md |
 | D02 | 팀 차터 | Project Charter | 01 | PM | 팀 전원 | 검토 | v1.1 | docs/charter.md |
 | D03 | 요구사항 명세 | PRD / SRS | 02 | PM | QA | 검토 | v0.3 | docs/requirements.md |
 | D04 | 요구사항 추적표 | Traceability Matrix | 02 | QA | PM | 검토 | v0.3 | docs/traceability.md |
