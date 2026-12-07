@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | D01 | 문제 정의서 | Problem Statement | 01 | 개인 → PM | 팀 전원 | 검토 | v2.2 | docs/problem.md |
 | D02 | 팀 차터 | Project Charter | 01 | PM | 팀 전원 | 검토 | v1.1 | docs/charter.md |
-| D03 | 요구사항 명세 | PRD / SRS | 02 | PM | QA | 검토 | v0.3 | docs/requirements.md |
+| D03 | 요구사항 명세 | PRD / SRS | 02 | PM | QA | 검토 | v0.4 | docs/requirements.md (9일차 CR-01: 주문 1잔, 빌드 150초 · 셰이크 240초) |
 | D04 | 요구사항 추적표 · 시험 목록 | Traceability Matrix / Test List | 02 | QA | 개발 | 검토 | v0.4 | docs/tests.md (v0.3은 docs/traceability.md) |
 | D05 | 계획·WBS·위험 목록 | Project Plan / Risk Register | 02 | PM | 팀 전원 | 검토 | v1.0 | docs/plan.md(v0.2), docs/wbs.md(상세 WBS · 개발 기준) |
 | D06 | 시스템 · 소프트웨어 구조 | System / Software Architecture | 03 | 개발 | 팀 전원 | 검토 | v1.0 | docs/software.md, src/*.py(빈 틀), tests/test_software.py (v0.4 초안은 docs/architecture.md) |

@@ -235,3 +235,17 @@ software.md 흐름을 mermaid 로 그려 줘. 칸 = 모듈 파일, 화살표 글
 
 - 테스트 정답 값은 v9에서 확인했다: 토닉 밀도는 1.00이 아니라 1.03이라 U-04를 고쳤다.
 - T-01\~09는 아직 D03 v0.3(3잔 240초)이라 v9로는 T-04가 실패한다. **CR-01 \~ CR-04 결정이 10일차 시작 전(WBS 4.0)에 필요하다.**
+
+### 변경 요청 CR-01 승인(PM)
+
+PM이 CR-01을 승인했다: 주문 하나 = 1잔, 서빙까지 빌드 150초 · 셰이크 240초(v9 판정과 같다).
+
+| 바꾼 곳 | 내용 |
+|---|---|
+| requirements.md | D03 v0.3 → v0.4. R-03 · R-08, 시스템 층, 판정 가능한 말, 끝나는 때 = 서빙 자리에 놓인 때 |
+| src/judge.py | `TIME_LIMIT_S = {"build": 150, "shake": 240}`, `judge_episode(..., kind)` |
+| tests/test_judge.py | 한 잔 주문으로 바꿈, 경계값 150 · 150.1 · 240 · 240.1, 모르는 kind → KeyError(10개 → 13개) |
+| traceability · tests · software · plan · wbs · risk · behavior · register | 판 번호와 CR 상태 |
+
+테스트는 판정 기준이 바뀐 것이라 QA(사람)가 고쳤다. `uv run pytest -q` 31개 통과.
+CR-02(양 기준 ±10% vs ±2 ml) · CR-03(정지 · 와치독 요구사항) · CR-04(10종)는 아직 결정 대기다.

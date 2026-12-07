@@ -74,7 +74,7 @@ flowchart LR
 | 기록 | logger.py · log(event, path) | 사건 dict → `logs/events.jsonl` 한 줄 | — | requirements.md R-07, functions.md F-17 | 없음(새로) |
 | 기록 | logger.py · write_result(row, path) | 결과 dict → `logs/results.csv` 한 줄 | — | requirements.md R-07 | `append_csv` |
 | 판정 | judge.py · pour_ok(target_ml, poured_ml) | 목표, 부은 양 → True(±10% 안) | ml | requirements.md R-01 | 있음(3일차) |
-| 판정 | judge.py · judge_episode(targets_ml, poured_ml, dropped, elapsed_s) | 목표, 부은 양, 떨어뜨린 수, 시간 → True/False | ml, s | requirements.md R-01\~R-03 | 있음(3일차) |
+| 판정 | judge.py · judge_episode(targets_ml, poured_ml, dropped, elapsed_s, kind) | 목표, 부은 양, 떨어뜨린 수, 서빙까지 시간, 종류 → True/False(빌드 150초 · 셰이크 240초) | ml, s | requirements.md R-01\~R-03(v0.4) | 있음(3일차, 9일차 CR-01로 kind 추가) |
 
 함수 26개 · 파일 13개(`tests/test_software.py`가 표와 `src/`가 같은지 본다). 주고받는 형식(Obs, Command)은 `src/messages.py`에 있다.
 
@@ -104,4 +104,4 @@ flowchart LR
 - 각도는 코드 안에서 rad. 문서와 로그에만 °를 쓴다(170°/s = 2.97 rad/s).
 - 제어 주기는 MuJoCo 스텝 0.002 s. 안전 감시는 매 스텝, 상태 기계도 매 스텝 부른다.
 - 장면 · 모델은 v9의 `cocktail_robot.xml` 하나. 10일차 전에 저장소 `sim/`에 넣는다([계획](plan.md) P-03).
-- 숫자 기준은 지금 v9 값이다. 요구사항 변경 요청(CR-01 \~ CR-04)이 정해지면 `orders.py` · `judge.py`만 바뀐다.
+- 숫자 기준은 지금 v9 값이다. CR-01은 승인되어 `judge.py`에 반영했다. 남은 변경 요청(CR-02 \~ CR-04)이 정해지면 `orders.py` · `judge.py`만 바뀐다.
