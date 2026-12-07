@@ -191,3 +191,47 @@ UR5e 관절 속도 한계와 전력은 UR 공식 사양 문서에서 확인했�
 4일차 안전 개념을 설계가 끝난 지금 다시 봤다. 픽업 칸 문 인터록은 v9에 없어서 서빙 자리 + 예측 정지로 바꿨다. 요구사항과 v9가 다른 곳 4개는 변경 요청 CR-01 \~ CR-04로 [계획](plan.md)에 적었다. **PM 결정이 필요하다.**
 
 받은 것: `docs/risk.md`(D08 v0.5), `docs/plan.md`(D05 v0.2)
+
+---
+
+## 9일차 · 구조 설계와 개발 기준
+
+### 직접 한 것
+
+- 모듈 표(`docs/software.md`): 13개 파일 · 26개 함수. 칸마다 입력 → 출력 · 단위 · 근거 문서 · v9에서 옮길 곳.
+- 시험 목록 v2(`docs/tests.md`): U 20 · S 27 · I 5 · T 9 · C 6.
+- 상세 WBS와 개발 기준(`docs/wbs.md`): 10\~16일차 작업 10개, 기준 문서 판, 바꾸는 절차.
+
+### 요청 1 · 빈 파일 틀
+
+```
+docs/software.md 의 모듈 표대로 src/ 아래에 파일을 만들어 줘. 함수마다 이름과 인자, Google 형식 docstring(입력·출력·단위·근거 문서)만 쓰고
+내용은 raise NotImplementedError 로 둬. 표에 없는 함수는 만들지 마. 주고받는 형식 Obs · Command 는 src/messages.py 에 dataclass 로.
+표와 파일이 같은지 보는 테스트도 만들어 줘.
+```
+
+받은 것: `src/` 12개 파일(orders · sim · perception · scale · pour · ik · motion · gripper · shaker · fsm · safety · logger + messages), `tests/test_software.py`
+
+| 검토 | 결과 |
+|---|---|
+| 표의 함수 수 = 파일 속 함수 수 | 26 = 26(judge.py 2개 포함). `test_software.py`가 이름 · 인자 순서까지 비교 |
+| 인자 · 단위 | docstring 단위가 표와 같다(m, rad, s, g, ml, N·m). 170°/s는 2.97 rad/s로 씀 |
+| 실행 | `uv run python -c "import src.safety"` 오류 없음, `uv run pytest -q` 28개 통과 |
+| 테스트가 틀린 걸 잡나 | `guest_ok(predicted_y)`를 `guest_ok(y)`로 바꾸면 실패함을 확인하고 되돌림 |
+| 처음 표에 빠진 것 | 상태 기계 생성자 `Fsm(targets, kind)`, 3일차 `judge.pour_ok` → 표에 넣음 |
+
+### 요청 2 · 구조 그림
+
+```
+software.md 흐름을 mermaid 로 그려 줘. 칸 = 모듈 파일, 화살표 글자 = 표의 입력·출력, 안전 감시는 노란 칸, 시뮬레이터는 검은 칸.
+```
+
+| 검토 | 결과 |
+|---|---|
+| 화살표와 표 | 화살표 글자가 표 입력 · 출력 칸과 같다. 카메라 · 저울은 시뮬레이터 값을 따로 그림 |
+| 그리기 | mermaid-cli로 그려 겹침 없음 확인 |
+
+### 찾은 것
+
+- 테스트 정답 값은 v9에서 확인했다: 토닉 밀도는 1.00이 아니라 1.03이라 U-04를 고쳤다.
+- T-01\~09는 아직 D03 v0.3(3잔 240초)이라 v9로는 T-04가 실패한다. **CR-01 \~ CR-04 결정이 10일차 시작 전(WBS 4.0)에 필요하다.**
