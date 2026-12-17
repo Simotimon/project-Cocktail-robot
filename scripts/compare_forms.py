@@ -40,6 +40,7 @@ class Arm:
         if str(sim) not in sys.path:
             sys.path.insert(0, str(sim))
         sys.argv = sys.argv[:1]
+        sys.dont_write_bytecode = True                 # v9 폴더에 __pycache__ 를 만들지 않는다(읽기만)
         import cocktail_demo as cd                     # v9 코드: 잡는 물체 반지름(GRIP_RADII)만 빌려 쓴다
         self.cd = cd
         self.m = mj.MjModel.from_xml_path(str(sim / "cocktail_robot.xml"))

@@ -38,6 +38,7 @@ def load(sim: Path):
     if str(sim) not in sys.path:
         sys.path.insert(0, str(sim))
     sys.argv = sys.argv[:1]
+    sys.dont_write_bytecode = True                 # v9 폴더에 __pycache__ 를 만들지 않는다(읽기만)
     import cocktail_demo as cd
     return cd
 
@@ -78,6 +79,8 @@ def static_torques(cd, xml_model: mj.MjModel):
             break
         except ValueError:
             continue
+    if reach is None:
+        raise SystemExit("어깨 높이에서 수평으로 닿는 자세를 못 찾았다(v9 역기구학 확인)")
     poses[f"수평으로 끝까지 뻗음(r {reach.r:.3f} m)"] = reach
     out = {}
     for name, pose in poses.items():
@@ -128,7 +131,7 @@ def plot(static, run, limits, path):
     from matplotlib import font_manager
     fams = {f.name for f in font_manager.fontManager.ttflist}
     plt.rcParams["font.family"] = [f for f in ("Noto Sans CJK KR", "Noto Sans KR", "NanumGothic") if f in fams][:1] or ["sans-serif"]
-    INK, MUTED = "#222222", "#6b6b6b"
+    INK = "#222222"
     work = np.max([v for k, v in static.items() if not k.startswith("수평")], axis=0)
     horiz = [v for k, v in static.items() if k.startswith("수평")][0]
     need = MARGIN * np.maximum(np.maximum(work, horiz), run if run is not None else 0)
